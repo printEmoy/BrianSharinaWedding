@@ -1974,62 +1974,64 @@ body.lightbox-active { overflow: hidden; }
 }
 
 
-/* FINAL OVERRIDE — center the opening scene on narrow screens.
-   The previous mobile width override made the absolutely positioned envelope
-   anchor to the left edge. This explicitly centers it in the viewport. */
+/* FIX: Center the opening envelope in the actual mobile viewport.
+   Keep this block at the very end of styles.css so it overrides older rules. */
 @media screen and (max-width: 700px) {
-  html, body {
+  html,
+  body {
     width: 100%;
     max-width: 100%;
+    margin-left: 0;
+    margin-right: 0;
     overflow-x: hidden;
   }
 
   #opening.envelope-scroll {
-    width: 100%;
-    max-width: 100%;
-    margin: 0;
-    padding: 0;
-    overflow: hidden;
+    position: relative !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    overflow: hidden !important;
   }
 
   #opening .envelope-sticky {
-    position: sticky;
-    top: 0;
-    width: 100%;
-    height: 100vh;
-    height: 100svh;
-    min-height: 100vh;
-    margin: 0;
-    padding: 0;
-    overflow: hidden;
+    position: sticky !important;
+    top: 0 !important;
+    width: 100% !important;
+    height: 100svh !important;
+    min-height: 100vh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
   }
 
-  #opening #envelopeWrap {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    right: auto;
-    bottom: auto;
-    width: 100vw;
-    max-width: 100vw;
-    height: 100%;
-    min-height: 100%;
-    margin: 0;
-    transform: translateX(-50%);
+  #opening #envelopeWrap.envelope-wrap {
+    position: absolute !important;
+    inset: 0 auto 0 50% !important;
+    display: block !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    height: 100% !important;
+    min-height: 100% !important;
+    margin: 0 !important;
+    transform: translateX(-50%) !important;
   }
 
-  #opening .invite-card {
-    left: 50%;
-    width: min(88vw, 520px);
-    max-width: 88vw;
+  #opening .wax-seal {
+    left: 50% !important;
   }
 
   #opening .intro-label,
   #opening .scroll-cue,
   #opening .intro-caption {
-    left: 0;
-    right: 0;
-    width: 100%;
-    text-align: center;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    text-align: center !important;
   }
 }
