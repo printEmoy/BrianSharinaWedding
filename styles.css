@@ -1972,3 +1972,59 @@ body.lightbox-active { overflow: hidden; }
     font-size: 1.25rem;
   }
 }
+
+
+/* Mobile viewport alignment for the opening envelope (including in-app browsers). */
+@media screen and (max-width: 700px) {
+  html,
+  body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  #opening.envelope-scroll {
+    position: relative;
+    left: auto;
+    width: 100vw;
+    max-width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  #opening .envelope-sticky {
+    position: sticky;
+    top: 0;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: 100svh;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  #opening #envelopeWrap {
+    position: absolute;
+    inset: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    min-height: 100%;
+    margin: 0;
+    transform: none;
+  }
+
+  #opening .intro-label,
+  #opening .scroll-cue,
+  #opening .intro-caption {
+    left: 0;
+    width: 100%;
+    text-align: center;
+  }
+}
